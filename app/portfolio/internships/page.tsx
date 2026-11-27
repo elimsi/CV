@@ -12,22 +12,22 @@ export default function InternshipsPage() {
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7 items-start">
         <InternshipCard
           logo="/images/cegedim.png"
-          title={m.m1337.title} role={m.m1337.role} desc={m.m1337.desc} tags={[...m.m1337.tags]}
+          title={m.cegedim2026.title} role={m.cegedim2026.role} desc={m.cegedim2026.desc} tags={[...m.cegedim2026.tags]}
           photo="/images/cegedim_global_architecture.png"
           status="completed" footer={m.handsOnLab}
           projects={[
-            { title: m.m1337.adLab.title, image: "/images/cegedim_dbt_medallion.png" },
-            { title: m.m1337.rag.title, desc: m.m1337.rag.desc, image: "/images/cegedim_fastapi_flow.png", repo: links.repos.satellite },
+            { title: m.cegedim2026.adLab.title, image: "/images/cegedim_dbt_medallion.png" },
+            { title: m.cegedim2026.rag.title, desc: m.cegedim2026.rag.desc, image: "/images/cegedim_fastapi_flow.png", repo: links.repos.satellite },
           ]}
         />
         <InternshipCard
           logo="/images/neomotors.png"
-          title={m.dgi.title} role={m.dgi.role} desc={m.dgi.desc} tags={[...m.dgi.tags]}
+          title={m.neomotors.title} role={m.neomotors.role} desc={m.neomotors.desc} tags={[...m.neomotors.tags]}
           photo="/images/neomotors_dashboard_1.png"
           status="completed"
           projects={[{
-            title: m.dgi.procurement.title,
-            desc: m.dgi.procurement.desc,
+            title: m.neomotors.procurement.title,
+            desc: m.neomotors.procurement.desc,
             image: "/images/neomotors_dashboard_2.png",
             repo: links.repos.campusops,
           }]}

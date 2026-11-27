@@ -75,7 +75,7 @@ export default function NavigateButton() {
             small
             onClick={() => {
               try {
-                localStorage.removeItem("kd_intro");
+                localStorage.removeItem("ezio_intro");
               } catch {}
               setOpen(false);
               if (pathname === "/") window.location.reload();

@@ -43,7 +43,7 @@ export default function Overworld() {
 
   useEffect(() => {
     let seen = false;
-    try { seen = localStorage.getItem("kd_intro") === "1"; } catch {}
+    try { seen = localStorage.getItem("ezio_intro") === "1"; } catch {}
     setIntro(!seen);
     setBooted(true);
   }, []);
@@ -52,7 +52,7 @@ export default function Overworld() {
     const colors = ["#22C55E", "#3B82F6", "#EF4444", "#EAB308", "#C084FC"];
     const c = confettiRef.current;
     if (c) { c.width = window.innerWidth; c.height = window.innerHeight; }
-    window.dispatchEvent(new Event("kd-confetti"));
+    window.dispatchEvent(new Event("ezio-confetti"));
     for (let i = 0; i < n; i++) {
       particles.current.push({
         x: x + (Math.random() - 0.5) * 60, y: y + (Math.random() - 0.5) * 20,
@@ -223,7 +223,7 @@ export default function Overworld() {
   if (intro) {
     return (
       <LoadingScreen onDone={() => {
-        try { localStorage.setItem("kd_intro", "1"); } catch {}
+        try { localStorage.setItem("ezio_intro", "1"); } catch {}
         burst(window.innerWidth / 2, window.innerHeight * 0.26, 150);
         setIntro(false);
       }} />

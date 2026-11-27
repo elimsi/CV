@@ -1,5 +1,5 @@
 {
-  "name": "Recruiter Quest Conversion Funnel (Gmail Cloud + CV PDF Attachment)",
+  "name": "Recruiter Quest Conversion Funnel (Gmail Cloud + CV PDF in Email 1 & Email 2)",
   "nodes": [
     {
       "parameters": {
@@ -94,7 +94,14 @@
         "emailType": "text",
         "message": "={{ $('Webhook').item.json.body.email2Body }}",
         "options": {
-          "appendAttribution": false
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "cv_pdf"
+              }
+            ]
+          }
         }
       },
       "id": "node-gmail-email2-5",

@@ -28,16 +28,16 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const l = localStorage.getItem("kd_lang");
+      const l = localStorage.getItem("ezio_lang");
       if (l === "fr" || l === "en") setLangState(l);
-      if (localStorage.getItem("kd_dark") === "1") { setDark(true); document.documentElement.dataset.theme = "dark"; }
-      if (localStorage.getItem("kd_mute") === "1") setMute(true);
+      if (localStorage.getItem("ezio_dark") === "1") { setDark(true); document.documentElement.dataset.theme = "dark"; }
+      if (localStorage.getItem("ezio_mute") === "1") setMute(true);
     } catch {}
   }, []);
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
-    try { localStorage.setItem("kd_lang", l); } catch {}
+    try { localStorage.setItem("ezio_lang", l); } catch {}
     trackLanguageChange(l);
   }, []);
 
@@ -45,7 +45,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     setDark((d) => {
       const next = !d;
       document.documentElement.dataset.theme = next ? "dark" : "";
-      try { localStorage.setItem("kd_dark", next ? "1" : "0"); } catch {}
+      try { localStorage.setItem("ezio_dark", next ? "1" : "0"); } catch {}
       trackThemeChange(next ? "dark" : "light");
       return next;
     });
@@ -53,7 +53,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   const toggleMute = useCallback(() => {
     setMute((m) => {
-      try { localStorage.setItem("kd_mute", !m ? "1" : "0"); } catch {}
+      try { localStorage.setItem("ezio_mute", !m ? "1" : "0"); } catch {}
       return !m;
     });
   }, []);

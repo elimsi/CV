@@ -172,10 +172,10 @@ export default function AboutPage() {
               <div className="flex flex-col gap-1.5">
                 <div className="font-pixel text-[8.5px] text-sub">{t.about.guildAffiliation}</div>
                 <div className="font-mono text-[12px] font-semibold text-ink leading-snug">
-                  {t.about.uemfName}
+                  {t.about.schoolName}
                 </div>
                 <div className="font-pixel text-[8px] text-purple leading-relaxed">
-                  {t.about.uemfProg}
+                  {t.about.schoolProg}
                 </div>
               </div>
             </div>

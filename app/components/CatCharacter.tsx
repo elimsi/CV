@@ -137,13 +137,13 @@ export default function CatCharacter({ heroRef, stageRef, folders = [] }: Props)
     window.addEventListener("mousemove", onMove);
     window.addEventListener("keydown", onKey);
     document.addEventListener("click", onDoc);
-    window.addEventListener("kd-confetti", onParty);
+    window.addEventListener("ezio-confetti", onParty);
     return () => {
       window.removeEventListener("pointerdown", act);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("click", onDoc);
-      window.removeEventListener("kd-confetti", onParty);
+      window.removeEventListener("ezio-confetti", onParty);
       if (hideTimer.current) clearTimeout(hideTimer.current);
       stopPet();
     };

@@ -85,7 +85,7 @@ export interface Translation {
     statusLabel: string; statusVal: string;
     clazzVal: string; guildVal: string;
     currentQuest: string; questText: string;
-    guildAffiliation: string; uemfName: string; uemfProg: string;
+    guildAffiliation: string; schoolName: string; schoolProg: string;
     downloadCV: string; postQuestCta: string;
     educationTitle: string;
     educationSub: string;
@@ -114,12 +114,12 @@ export interface Translation {
   };
   internships: {
     title: string; sub: string; projectsHdr: string; handsOnLab: string;
-    m1337: {
+    cegedim2026: {
       title: string; role: string; desc: string; tags: string[];
       adLab: { title: string; writeup: string };
       rag: { title: string; desc: string };
     };
-    dgi: {
+    neomotors: {
       title: string; role: string; desc: string; tags: string[];
       procurement: { title: string; desc: string };
     };
@@ -279,8 +279,8 @@ export const translations: Record<Lang, Translation> = {
       currentQuest: "CURRENT QUEST:",
       questText: "SEEKING AN END-OF-STUDIES INTERNSHIP (PFE 2027) IN DATA ENGINEERING, BUSINESS INTELLIGENCE, AI & PROCESS OPTIMIZATION.",
       guildAffiliation: "ENGINEERING GUILD",
-      uemfName: "ÉCOLE SUPÉRIEURE DES INDUSTRIES DU TEXTILE ET DE L'HABILLEMENT (ESITH)",
-      uemfProg: "STATE ENGINEER DEGREE · INDUSTRIAL ENGINEERING (BUSINESS & DATA MANAGEMENT)",
+      schoolName: "ÉCOLE SUPÉRIEURE DES INDUSTRIES DU TEXTILE ET DE L'HABILLEMENT (ESITH)",
+      schoolProg: "STATE ENGINEER DEGREE · INDUSTRIAL ENGINEERING (BUSINESS & DATA MANAGEMENT)",
       downloadCV: "DOWNLOAD CV (PDF)",
       postQuestCta: "POST A PFE QUEST >",
       educationTitle: "ACADEMIC FOUNDATION & TIMELINE",
@@ -429,7 +429,7 @@ export const translations: Record<Lang, Translation> = {
       sub: "ENTERPRISE DATA ENGINEERING & BI IMPACT · 2025 - 2026",
       projectsHdr: "DELIVERABLES",
       handsOnLab: "VERIFIED PRODUCTION ARCHITECTURE",
-      m1337: {
+      cegedim2026: {
         title: "CEGEDIM MAROC (CETIP)",
         role: "Data Engineer & ML Intern · August - September 2026",
         desc: "Overhauled a legacy Talend ETL into a modern event-driven architecture using n8n and dbt. Designed Medallion layers (Bronze, Silver, Gold) in PostgreSQL and deployed an ML anomaly API with SHAP explainability.",
@@ -440,7 +440,7 @@ export const translations: Record<Lang, Translation> = {
           desc: "Production-ready API combining Z-score, Isolation Forest, and SHAP feature importance to explain outliers in healthcare claims.",
         },
       },
-      dgi: {
+      neomotors: {
         title: "NEO MOTORS MAROC",
         role: "Business Intelligence Intern · July 2026",
         desc: "Designed a star-schema Data Warehouse and multi-step PowerQuery ETL pipeline. Built 4 interactive Power BI dashboards tracking 12 executive KPIs and customer NPS.",
@@ -766,8 +766,8 @@ export const translations: Record<Lang, Translation> = {
       currentQuest: "QUÊTE ACTUELLE :",
       questText: "À LA RECHERCHE D'UN STAGE DE FIN D'ÉTUDES (PFE 2027) EN DATA ENGINEERING, BUSINESS INTELLIGENCE, IA & EXCELLENCE OPÉRATIONNELLE.",
       guildAffiliation: "AFFILIATION ACADÉMIQUE",
-      uemfName: "ÉCOLE SUPÉRIEURE DES INDUSTRIES DU TEXTILE ET DE L'HABILLEMENT (ESITH)",
-      uemfProg: "CYCLE INGÉNIEUR D'ÉTAT · GÉNIE INDUSTRIEL (OPTION BUSINESS & DATA MANAGEMENT)",
+      schoolName: "ÉCOLE SUPÉRIEURE DES INDUSTRIES DU TEXTILE ET DE L'HABILLEMENT (ESITH)",
+      schoolProg: "CYCLE INGÉNIEUR D'ÉTAT · GÉNIE INDUSTRIEL (OPTION BUSINESS & DATA MANAGEMENT)",
       downloadCV: "TÉLÉCHARGER CV (PDF)",
       postQuestCta: "PROPOSER UN PFE >",
       educationTitle: "PARCOURS ACADÉMIQUE & FORMATION",
@@ -916,7 +916,7 @@ export const translations: Record<Lang, Translation> = {
       sub: "IMPACT DATA ENGINEERING & BI EN ENTREPRISE · 2025 - 2026",
       projectsHdr: "LIVRABLES",
       handsOnLab: "ARCHITECTURE VALIDÉE EN ENTREPRISE",
-      m1337: {
+      cegedim2026: {
         title: "CEGEDIM MAROC (CETIP)",
         role: "Stagiaire Data Engineer & ML · Août - Septembre 2026",
         desc: "Refonte d'un pipeline ETL Legacy vers une architecture événementielle avec n8n et dbt. Modélisation en couches Medallion (Bronze, Silver, Gold) sous PostgreSQL et déploiement d'une API FastAPI de détection d'anomalies en temps réel.",
@@ -927,7 +927,7 @@ export const translations: Record<Lang, Translation> = {
           desc: "Microservice FastAPI en production combinant Z-score, Isolation Forest et explicabilité SHAP pour sécuriser les flux de facturation.",
         },
       },
-      dgi: {
+      neomotors: {
         title: "NEO MOTORS MAROC",
         role: "Stagiaire Business Intelligence · Juillet 2026",
         desc: "Conception d'un Data Warehouse en étoile et pipeline ETL PowerQuery en 9 étapes. Développement de 4 dashboards Power BI interactifs (12 KPIs) et framework NPS.",

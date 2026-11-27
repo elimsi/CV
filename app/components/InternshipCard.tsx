@@ -21,7 +21,7 @@ export interface InternProject {
 
 export interface InternshipCardProps {
   logo: string;
-  logoDark?: boolean;       // logo needs a dark backdrop (e.g. 1337)
+  logoDark?: boolean;       // logo needs a dark backdrop
   title: string;
   role: string;
   desc: string;

@@ -134,7 +134,7 @@ export async function POST(req: Request) {
       `• Conception d'un Data Warehouse en étoile (Star Schema) et pipeline ETL PowerQuery multi-étapes.`,
       `• Création d'une suite de 4 tableaux de bord Power BI interactifs suivant 12 KPIs critiques et le framework de satisfaction client NPS.`,
       ``,
-      `Mon objectif pour mon stage de fin d'études (PFE 2027) est d'apporter cette double compétence — rigueur du Génie Industriel (ESITH) et ingénierie Data moderne — aux projets de vos équipes.`,
+      `Mon objectif pour mon stage de fin d'études (PFE 2027) est d'apporter cette double compétence — rigueur du Génie Industriel (ESITH) et ingénierie Data moderne — aux projets de vos équipes. Je vous joins à nouveau mon CV complet en pièce jointe pour faciliter votre consultation.`,
       ``,
       `Seriez-vous disponible cette semaine pour un court échange de 15 minutes ?`,
       `👉 Réserver un créneau d'échange : ${calendlyUrl}`,
