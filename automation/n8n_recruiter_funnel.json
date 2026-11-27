@@ -1,0 +1,155 @@
+{
+  "name": "Recruiter Quest Conversion Funnel (Gmail Cloud + CV PDF Attachment)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fcf353ef-9e08-4f6d-adc4-c3349e185788",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook-1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "onError": "continueRegularOutput",
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "fcf353ef-9e08-4f6d-adc4-c3349e185788"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "ismail.elkhobzi@esith.net",
+        "subject": "={{ $('Webhook').item.json.body.alertSubject }}",
+        "emailType": "text",
+        "message": "={{ $('Webhook').item.json.body.alertBody }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "node-gmail-alert-2",
+      "name": "NotifyIsmailGmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        520,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $('Webhook').item.json.body.email }}",
+        "subject": "={{ $('Webhook').item.json.body.email1Subject }}",
+        "emailType": "text",
+        "message": "={{ $('Webhook').item.json.body.email1Body }}",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "cv_pdf"
+              }
+            ]
+          }
+        }
+      },
+      "id": "node-gmail-email1-3",
+      "name": "Email1Recruiter",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        780,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "id": "node-wait-4",
+      "name": "WaitBeforeFollowUp",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1040,
+        300
+      ],
+      "webhookId": "recruiter-wait-followup"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $('Webhook').item.json.body.email }}",
+        "subject": "={{ $('Webhook').item.json.body.email2Subject }}",
+        "emailType": "text",
+        "message": "={{ $('Webhook').item.json.body.email2Body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "node-gmail-email2-5",
+      "name": "Email2FollowUp",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        1300,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "NotifyIsmailGmail",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email1Recruiter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email1Recruiter": {
+      "main": [
+        [
+          {
+            "node": "WaitBeforeFollowUp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WaitBeforeFollowUp": {
+      "main": [
+        [
+          {
+            "node": "Email2FollowUp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

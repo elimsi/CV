@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #F4F4F6;
+  --ink: #09090B;
+  --card: #FFFFFF;
+  --sub: #3F3F46;
+  --dot: #D4D4D8;
+  --ease-out-quart: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+[data-theme="dark"] {
+  --bg: #0B0C10;
+  --ink: #F4F4F6;
+  --card: #151720;
+  --sub: #C4C6D0;
+  --dot: #232634;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--ink);
+  background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+  cursor: url("/images/cursor.png") 2 2, auto;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background: #C084FC;
+  color: #09090B;
+}
+
+a {
+  color: #9333EA;
+  text-decoration: none;
+  transition: color 150ms var(--ease-out-quart);
+}
+a:hover { color: #C084FC; }
+
+/* Sprite sheet animations. Sheet: 9 cols x 12 rows of 128px display frames.
+   Rows 0-3 walk (up/left/down/right), 4-7 slash, 8-11 idle (2 frames). */
+@keyframes kblink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes sprite-idle { from { background-position-x: 0px; } to { background-position-x: -256px; } }
+@keyframes sprite-walk { from { background-position-x: -128px; } to { background-position-x: -1152px; } }
+@keyframes sprite-slash { from { background-position-x: 0px; } to { background-position-x: -768px; } }
+
+/* Draco the Mini Dragon: clean 4-frame strips (128x32).
+   cat-sit loops the two front-facing sitting/flame-breathing frames;
+   cat-walk cycles all 4 side-walk wing-flap frames. */
+@keyframes cat-sit { from { background-position-x: 0px; } to { background-position-x: -64px; } }
+@keyframes cat-walk { from { background-position-x: 0px; } to { background-position-x: -128px; } }
+
+/* Happy little hops (contact page, hovering a social link). */
+@keyframes khop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+/* Draco the Mini Dragon: sleep breathing, floating Zzz, rising fire embers. */
+@keyframes catbreathe { 0%, 100% { transform: scale(3, 3); } 50% { transform: scale(3, 3.15); } }
+@keyframes zfloat {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(10px, -34px); }
+}
+@keyframes emberfloat {
+  0% { opacity: 0; transform: translateY(0) scale(0.65) rotate(0deg); }
+  22% { opacity: 1; transform: translateY(-10px) scale(1.05) rotate(-8deg); }
+  65% { opacity: 0.9; transform: translateY(-30px) scale(0.95) rotate(10deg); }
+  100% { opacity: 0; transform: translateY(-50px) scale(0.5) rotate(-5deg); }
+}
+
+/* CSS-drawn pixel dragon fire ember (gold core + blazing orange outer + crimson spark tip) */
+.pixel-ember {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  background: #F59E0B;
+  box-shadow:
+    0 -3px 0 #EF4444,
+    3px 0 0 #F97316,
+    -3px 0 0 #F97316,
+    0 3px 0 #FDE047;
+}
+.pixel-ember::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  background: #FEF08A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
