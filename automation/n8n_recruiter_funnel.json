@@ -4,7 +4,7 @@
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "fcf353ef-9e08-4f6d-adc4-c3349e185788",
+        "path": "587a4300-9c10-442b-806e-8754db575318",
         "responseMode": "onReceived",
         "options": {}
       },
@@ -17,7 +17,7 @@
         240,
         300
       ],
-      "webhookId": "fcf353ef-9e08-4f6d-adc4-c3349e185788"
+      "webhookId": "587a4300-9c10-442b-806e-8754db575318"
     },
     {
       "parameters": {

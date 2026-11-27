@@ -183,8 +183,8 @@ export async function POST(req: Request) {
     };
 
     // 6. Forward to n8n Cloud Webhook (ezioo.app.n8n.cloud)
-    const prodWebhook = "https://ezioo.app.n8n.cloud/webhook/fcf353ef-9e08-4f6d-adc4-c3349e185788";
-    const testWebhook = "https://ezioo.app.n8n.cloud/webhook-test/fcf353ef-9e08-4f6d-adc4-c3349e185788";
+    const prodWebhook = "https://ezioo.app.n8n.cloud/webhook/587a4300-9c10-442b-806e-8754db575318";
+    const testWebhook = "https://ezioo.app.n8n.cloud/webhook-test/587a4300-9c10-442b-806e-8754db575318";
     const urlsToTry = Array.from(
       new Set([
         prodWebhook,
